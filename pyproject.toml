@@ -1,0 +1,23 @@
+[project]
+name = "pr-slop-guard"
+version = "0.1.0"
+description = "Detect likely AI-generated low-quality PRs ('AI slop') via lightweight heuristics and generate a maintainer reply template."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Daily App Builder" }]
+dependencies = [
+  "typer>=0.12.3",
+  "rich>=13.7.1",
+]
+
+[project.scripts]
+prslopguard = "pr_slop_guard.cli:app"
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
